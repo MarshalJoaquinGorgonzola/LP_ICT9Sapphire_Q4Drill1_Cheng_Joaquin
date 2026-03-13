@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Practice Activity</title>
+
+    <style>
+        
+        body{
+            font-family:'Gill Sans', 'Gill Sans MT', 
+            Calibri, 'Trebuchet MS', sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background-color: rgb(159, 152, 127);
+        }
+
+        .container{
+            background-color: rgb(255, 255, 255);
+            padding: 20px;
+            width: 300px;
+            margin:auto;
+            border: 3px solid #a5a5a5;
+        }
+
+        input{
+            padding:6px;
+            width:80%;
+            margin-bottom:10px;
+        }
+
+        button{
+            padding: 8px 15px;
+            background-color: rgb(255, 236, 30);
+            border: 3px solid rgb(255, 157, 0)
+        }
+        
+        output{
+            margin-top:15px;
+            text-align:left;
+        }
+    </style>
+</head>
+<body>
+<img src="fixedmeralco.png" style="height:150px; width: 150px;">
+
+    <div class="container">
+        <h2> Electricity Consumption Classifier </h2>
+        <input type="number" id="score" placeholder="Input kilowatt per hour
+        ">
+        <br>
+    <button onclick="evaluateScore()"> EVALUATE </button> 
+
+    <div class="output">
+        <p id="status"></p>
+        <p id="grade"></p>
+    </div>
+
+
+    </div>
+	
+	<script>
+        function evaluateScore(){
+
+            var consumptionScore = document.getElementById("score").value;
+        
+        if (consumptionScore === ""){
+            alert("Please enter a score");
+            return;
+        }
+        else if (consumptionScore >=500){
+            alert("Extremely High Energy Consumption, heavy electricity rate ")
+            return;
+        }
+        else if (consumptionScore >=301){
+             alert("High Energy Consumption, higher electricity rate")
+            return;
+        }
+        else if (consumptionScore >=201){
+            alert("Average Enery Consumption, typical electricity usage")
+            return;
+        }
+        else if (consumptionScore >=101){
+            alert("Low Enery Consumption, normal electricity rate ")
+            return;
+        }
+        else (consumptionScore >=0);
+            alert("Lifeline Energy Consumption, Discounted electricity rates.")
+        
+           
+
+        }
+
+
+      
+    </script>
+
+</body>
+</html>
